@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>API Swiper</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
+  <style>
+    body { margin: 0; padding: 20px; background: #f4f4f4; font-family: Arial, sans-serif; }
+    .swiper { width: 600px; height: 400px; background: #fff; }
+    .swiper-slide { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .swiper-slide img { width: 250px; height: 250px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper" id="slideBox"></div>
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+  <script>
+    const slideBox = document.getElementById('slideBox');
+
+    axios
+      .get('https://jsonplaceholder.typicode.com/photos?_limit=10')
+      .then(function (response) {
+        response.data.forEach(function (photo) {
+          slideBox.innerHTML += `
+            <div class="swiper-slide">
+              <img src="https://picsum.photos/seed/${photo.id}/250/250" alt="${photo.title}">
+              <p>${photo.title}</p>
+            </div>
+          `;
+        });
+
+        new Swiper('.mySwiper', {
+          navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+          pagination: { el: '.swiper-pagination', clickable: true },
+        });
+      })
+      .catch(function (error) {
+        console.log('데이터를 못 가져옴:', error);
+      });
+  </script>
+</body>
+</html>
